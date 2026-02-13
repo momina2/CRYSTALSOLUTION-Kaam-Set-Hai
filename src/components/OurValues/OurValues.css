@@ -1,0 +1,92 @@
+.values-section {
+  display: flex;
+  gap: 60px;
+  align-items: center;
+  padding: 80px 10%;
+}
+
+.values-left {
+  flex: 1;
+}
+
+.values-left h2 {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #000;
+}
+
+.values-left p {
+  color: #666;
+  line-height: 1.7;
+  max-width: 420px;
+}
+
+.values-grid {
+  flex: 1.2;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.value-card {
+  background: #f7f7f7;
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 200px;
+}
+
+.value-card .icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #e6f4ea;
+  color: #2e7d32;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.value-card .desc {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.value-card h4 {
+  margin-top: auto;
+  font-size: 15px;
+  font-weight: 600;
+  color: #000;
+}
+
+/* Highlight Card */
+.value-card.highlight {
+  background: #2e7d32;
+  color: #fff;
+}
+
+.value-card.highlight .icon {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.value-card.highlight .desc,
+.value-card.highlight h4 {
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .values-section {
+    flex-direction: column;
+    padding: 60px 20px;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+}

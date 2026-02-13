@@ -1,0 +1,223 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 60px;
+}
+/* BUTTON */
+.talk-btn {
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+/* LOGO SECTION */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.logo-text {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* MENU */
+.menu {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+/* .menu li {
+  cursor: pointer;
+  font-weight: 500;
+} */
+
+/* Normal menu links */
+
+
+
+/* .menu-link,
+.menu li a {
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.menu-link:hover,
+.menu li a:hover {
+  color: #2cff00;
+} */
+
+
+/********** Services Dropdown **********/
+
+/* SERVICES DROPDOWN */
+.services-dropdown {
+  position: relative;
+}
+
+.services-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  color: inherit;
+}
+
+.chevron {
+  transition: transform 0.25s ease;
+}
+
+.chevron.rotate {
+  transform: rotate(180deg);
+}
+
+/* PANEL */
+.dropdown-panel {
+  position: absolute;
+  top: 120%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  width: 620px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+  z-index: 1000;
+}
+
+.dropdown-panel.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* GRID */
+.dropdown-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+  padding: 24px;
+}
+
+/* LEFT BOX */
+.dropdown-left {
+  background: #f5f8ff;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.dropdown-left h4 {
+  margin: 10px 0 4px;
+}
+
+.dropdown-left p {
+  font-size: 13px;
+  color: #666;
+}
+
+/* RIGHT ITEMS */
+.dropdown-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.dropdown-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background: #f3f4f6;
+}
+
+.dropdown-item h5 {
+  font-size: 14px;
+  margin: 0;
+  color: #111;
+}
+
+.dropdown-item span {
+  font-size: 12px;
+  color: #666;
+}
+
+/* FOOTER */
+.dropdown-footer {
+  padding: 14px;
+  border-top: 1px solid #eee;
+  text-align: center;
+  font-size: 14px;
+  color: #2563eb;
+  cursor: pointer;
+}
+
+.dropdown-footer:hover {
+  text-decoration: underline;
+}
+
+
+
+/* RESET ALL NAV LINKS */
+.navbar a,
+.navbar button,
+.services-trigger,
+.menu-link {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: #111;
+  text-decoration: none !important; /* 🔥 underline remove */
+}
+
+/* MENU LIST */
+.menu li {
+  list-style: none;
+}
+
+/* HOVER EFFECT – ALL ITEMS */
+.navbar a:hover,
+.services-trigger:hover,
+.menu-link:hover {
+  color: #2e7d32;
+}
+
+/* SERVICES DROPDOWN BUTTON */
+.services-trigger {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* REMOVE FOCUS OUTLINE */
+.services-trigger:focus {
+  outline: none;
+}
+
+/* CONSISTENT ALIGNMENT */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}

@@ -1,0 +1,24 @@
+.marquee {
+  /* background: var(--green); */
+  background: #2e7d32;
+  color: #ffffff;  
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 15px 0;
+}
+
+.track {
+  display: inline-flex;
+  gap: 50px;
+  animation: scroll 12s linear infinite;
+  font-weight: 600;
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
