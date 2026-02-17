@@ -1,24 +1,39 @@
 .marquee {
-  /* background: var(--green); */
   background: #2e7d32;
-  color: #ffffff;  
+  color: #ffffff;
   overflow: hidden;
   white-space: nowrap;
-  padding: 15px 0;
+  padding: clamp(10px, 2vw, 15px) 0;
 }
 
 .track {
   display: inline-flex;
-  gap: 50px;
-  animation: scroll 12s linear infinite;
+  gap: clamp(24px, 6vw, 50px);
+  animation: scroll 14s linear infinite;
   font-weight: 600;
+  font-size: clamp(13px, 2.5vw, 16px);
 }
 
+/* Smooth continuous scroll */
 @keyframes scroll {
   from {
     transform: translateX(0);
   }
   to {
     transform: translateX(-50%);
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}
+
+/* MOBILE POLISH */
+@media (max-width: 480px) {
+  .track {
+    animation-duration: 18s;
   }
 }

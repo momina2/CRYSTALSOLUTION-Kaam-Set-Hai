@@ -1,5 +1,5 @@
 .reviews-section {
-  padding: 80px 20px;
+  padding: clamp(50px, 8vw, 80px) 16px;
   background: linear-gradient(135deg, #f9f9f9, #ffffff);
 }
 
@@ -9,28 +9,29 @@
   text-align: center;
 }
 
+/* HEADING */
 .reviews-container h2 {
-  font-size: 36px;
+  font-size: clamp(24px, 4.5vw, 36px);
   margin-bottom: 8px;
 }
 
 .reviews-container p {
   color: #666;
-  font-size: 15px;
-  margin-bottom: 50px;
+  font-size: clamp(13px, 2.5vw, 15px);
+  margin-bottom: clamp(30px, 6vw, 50px);
 }
 
 /* GRID */
 .reviews-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(20px, 5vw, 30px);
 }
 
 /* CARD */
 .review-card {
   background: #fff;
-  padding: 30px 25px;
+  padding: clamp(20px, 4vw, 30px) clamp(18px, 4vw, 25px);
   border-radius: 18px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
   text-align: left;
@@ -45,37 +46,42 @@
 /* STARS */
 .review-stars {
   color: #ffc107;
-  font-size: 18px;
-  margin-bottom: 15px;
+  font-size: clamp(16px, 3vw, 18px);
+  margin-bottom: 14px;
 }
 
 /* COMMENT */
 .review-comment {
-  font-size: 14px;
+  font-size: clamp(13px, 2.5vw, 14px);
   color: #444;
   line-height: 1.6;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 /* FOOTER */
 .review-footer {
   display: flex;
   flex-direction: column;
+  gap: 2px;
 }
 
 .review-name {
   font-weight: 600;
-  font-size: 14px;
+  font-size: clamp(13px, 2.5vw, 14px);
 }
 
 .review-service {
-  font-size: 12px;
+  font-size: clamp(11px, 2.5vw, 12px);
   color: #888;
 }
 
-/* RESPONSIVE */
-@media (max-width: 768px) {
-  .reviews-container h2 {
-    font-size: 28px;
+/* MOBILE POLISH */
+@media (max-width: 480px) {
+  .review-card {
+    text-align: center;
+  }
+
+  .review-footer {
+    align-items: center;
   }
 }

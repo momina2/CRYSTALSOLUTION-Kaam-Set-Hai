@@ -1,30 +1,32 @@
 .about-page {
-  font-family: sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* HERO */
+/* ================= HERO ================= */
 .about-hero {
   background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-  padding: 100px 20px;
+  padding: clamp(60px, 10vw, 100px) 16px;
   color: #fff;
   text-align: center;
 }
 
 .about-hero h1 {
-  font-size: 44px;
+  font-size: clamp(26px, 5vw, 44px);
   margin-bottom: 10px;
+  line-height: 1.2;
 }
 
 .about-hero p {
-  font-size: 16px;
+  font-size: clamp(14px, 2.5vw, 16px);
   max-width: 600px;
   margin: 0 auto;
   opacity: 0.9;
+  line-height: 1.6;
 }
 
-/* SECTIONS */
+/* ================= SECTIONS ================= */
 .about-section {
-  padding: 80px 20px;
+  padding: clamp(50px, 8vw, 80px) 16px;
   background: #fff;
 }
 
@@ -44,12 +46,12 @@
 }
 
 .about-container h2 {
-  font-size: 34px;
-  margin-bottom: 20px;
+  font-size: clamp(22px, 4vw, 34px);
+  margin-bottom: 18px;
 }
 
 .about-container p {
-  font-size: 15px;
+  font-size: clamp(14px, 2.5vw, 15px);
   color: #555;
   max-width: 800px;
   margin: 0 auto;
@@ -60,17 +62,17 @@
   color: #ddd;
 }
 
-/* CARDS */
+/* ================= CARDS ================= */
 .about-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 30px;
-  margin-top: 50px;
+  gap: clamp(20px, 4vw, 30px);
+  margin-top: clamp(30px, 6vw, 50px);
 }
 
 .about-card {
   background: #fff;
-  padding: 30px;
+  padding: clamp(20px, 4vw, 30px);
   border-radius: 16px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
   text-align: left;
@@ -78,59 +80,64 @@
 
 .about-card h3 {
   margin-bottom: 10px;
+  font-size: clamp(16px, 3vw, 18px);
 }
 
 .about-card p {
   color: #666;
-  font-size: 14px;
+  font-size: clamp(13px, 2.5vw, 14px);
+  line-height: 1.6;
 }
 
-/* LIST */
+/* ================= LIST ================= */
 .about-list {
   list-style: none;
   padding: 0;
   max-width: 600px;
-  margin: 40px auto 0;
+  margin: clamp(25px, 5vw, 40px) auto 0;
   text-align: left;
 }
 
 .about-list li {
-  font-size: 15px;
+  font-size: clamp(14px, 2.5vw, 15px);
   margin-bottom: 12px;
+  line-height: 1.6;
 }
 
-/* CTA */
+/* ================= CTA ================= */
 .about-cta {
-  padding: 80px 20px;
+  padding: clamp(60px, 10vw, 80px) 16px;
   text-align: center;
   background: #25d366;
   color: #000;
 }
 
 .about-cta h2 {
-  font-size: 36px;
+  font-size: clamp(24px, 4.5vw, 36px);
   margin-bottom: 10px;
 }
 
 .about-cta p {
+  font-size: clamp(14px, 2.5vw, 16px);
   margin-bottom: 25px;
 }
 
 .about-cta button {
-  padding: 14px 32px;
+  padding: 14px clamp(26px, 6vw, 32px);
   border-radius: 30px;
   border: none;
   font-weight: 600;
   cursor: pointer;
+  font-size: clamp(14px, 2.5vw, 15px);
 }
 
-/* RESPONSIVE */
-@media (max-width: 768px) {
-  .about-hero h1 {
-    font-size: 32px;
+/* ================= MOBILE POLISH ================= */
+@media (max-width: 600px) {
+  .about-card {
+    text-align: center;
   }
 
-  .about-container h2 {
-    font-size: 26px;
+  .about-list {
+    text-align: left;
   }
 }

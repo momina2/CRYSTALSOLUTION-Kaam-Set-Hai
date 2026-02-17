@@ -1,0 +1,66 @@
+.process-section {
+  padding: 80px 10%;
+  background: #fff;
+  text-align: center;
+}
+
+.process-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 60px;
+}
+
+.process-timeline {
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+}
+
+/* 🔒 COMPLETELY HIDDEN INITIALLY */
+.process-step {
+  flex: 1;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.7s ease;
+}
+
+/* ✅ ONLY WHEN SCROLLED INTO VIEW */
+.process-step.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.process-icon {
+  width: 60px;
+  height: 60px;
+  background: #2e7d32;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.process-step h4 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.process-step p {
+  font-size: 14px;
+  color: #666;
+  max-width: 220px;
+  margin: 0 auto;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  .process-timeline {
+    flex-direction: column;
+  }
+
+  .process-step {
+    margin-bottom: 40px;
+  }
+}

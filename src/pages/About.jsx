@@ -1,5 +1,6 @@
 import React from "react";
 import "./About.css";
+import "../components/Footer/Footer.jsx";
 
 const About = () => {
   return (
@@ -96,6 +97,7 @@ const About = () => {
         <button>Get Started</button>
       </section>
     </div>
+
   );
 };
 

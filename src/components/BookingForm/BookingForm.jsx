@@ -27,6 +27,9 @@ const BookingForm = () => {
     setForm({
       name: "",
       phone: "",
+      address: "",
+      city: "",
+      area: "",
       service: "",
       date: "",
       message: "",
@@ -36,9 +39,7 @@ const BookingForm = () => {
   return (
     <section className="booking">
       <div className="booking-inner">
-        {/* LEFT TEXT */}
         <div className="booking-text">
-          {/* <span>Book Now</span> */}
           <h2>Book Your Service</h2>
           <p>
             Select the service you need and book your appointment easily. Our

@@ -1,20 +1,22 @@
 .footer {
   background: #2e7d32;
-  padding: 80px 20px 30px;
+  padding: clamp(50px, 8vw, 80px) 16px 30px;
   color: #fff;
-  margin-top: 120px;
+  margin-top: clamp(60px, 10vw, 120px);
 }
 
 .footer-inner {
   max-width: 1200px;
   margin: 0 auto;
+
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 60px;
+  grid-template-columns: 1.2fr 2fr;
+  gap: clamp(30px, 6vw, 60px);
 }
 
+/* LEFT */
 .footer-left h3 {
-  font-size: 24px;
+  font-size: 22px;
   margin-bottom: 12px;
 }
 
@@ -25,9 +27,10 @@
   line-height: 1.6;
 }
 
+/* LINKS */
 .footer-links {
   display: flex;
-  gap: 60px;
+  gap: clamp(30px, 6vw, 60px);
 }
 
 .footer-links h4 {
@@ -37,6 +40,7 @@
 
 .footer-links ul {
   list-style: none;
+  padding: 0;
 }
 
 .footer-links li {
@@ -46,13 +50,63 @@
   cursor: pointer;
 }
 
-.footer-links li:hover {
-  color: var(--green);
-}
 
+
+/* BOTTOM */
 .footer-bottom {
-  margin-top: 50px;
+  margin-top: 40px;
   text-align: center;
   font-size: 13px;
   color: #d0d0d0;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-links {
+    justify-content: flex-start;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .footer {
+    text-align: left;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .footer-left p {
+    max-width: 100%;
+  }
+
+  .footer-bottom {
+    text-align: center;
+  }
+}
+
+
+
+/* =========================
+   FOOTER LINK COLOR FIX
+   ========================= */
+
+/* All footer links */
+.footer-links a,
+.footer-links a:visited,
+.footer-links a:active,
+.footer-links a:focus {
+  color: #d0d0d0;          /* greyish white */
+  text-decoration: none;
+}
+
+/* Hover state (optional thora sa lighter ya same) */
+.footer-links a:hover {
+  color: #e5e5e5;          /* thora sa light, ya same rakhna ho to #d0d0d0 */
 }

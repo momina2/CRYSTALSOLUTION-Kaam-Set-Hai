@@ -1,0 +1,260 @@
+/* .services-wrapper {
+  position: relative;
+}
+
+.services-btn {
+  background: transparent;
+  border: none;         
+  padding: 8px 12px;
+  color: #000;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1;
+}
+
+.services-btn.active {
+  background: #eef2ff;
+}
+
+.services-dropdown {
+  position: absolute;
+  top: 100%;
+  margin-top: 6px;
+  left: 0;
+  width: 420px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 16px;
+  z-index: 999;
+}
+.services-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  height: 10px;      
+  width: 100%;
+}
+.menu li {
+  padding-bottom: 0;   
+}
+
+
+
+.services-left {
+  background: #f5f8ff;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+
+.services-left h4 {
+  margin: 12px 0 6px;
+}
+
+.services-left p {
+  font-size: 14px;
+  color: #666;
+}
+
+
+.services-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.service-item {
+  display: flex;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+
+.service-item:hover {
+  background: #f4f6ff;
+}
+
+.service-item h5 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.service-item span {
+  font-size: 13px;
+  color: #666;
+} */
+
+
+
+/* ================= WRAPPER ================= */
+.services-wrapper {
+  position: relative;
+}
+
+/* ================= BUTTON ================= */
+.services-btn {
+  background: transparent;
+  border: none;
+  padding: 8px 12px;
+  color: #000;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1;
+}
+
+.services-btn.active {
+  background: #eef2ff;
+}
+
+/* ================= DROPDOWN ================= */
+.services-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 8px;
+
+  width: 420px;
+  max-width: calc(100vw - 32px);
+
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 16px;
+
+  z-index: 999;
+}
+
+/* gap cover for hover */
+.services-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  height: 10px;
+  width: 100%;
+}
+
+/* ================= LEFT ================= */
+.services-left {
+  background: #f5f8ff;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+
+.services-left h4 {
+  margin: 12px 0 6px;
+  font-size: 15px;
+}
+
+.services-left p {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* ================= RIGHT ================= */
+.services-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.service-item {
+  display: flex;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.service-item:hover {
+  background: #f4f6ff;
+}
+
+.service-item h5 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.service-item span {
+  font-size: 13px;
+  color: #666;
+}
+
+/* ================= LARGE SCREENS ================= */
+@media (min-width: 1400px) {
+  .services-dropdown {
+    width: 480px;
+    grid-template-columns: 180px 1fr;
+  }
+}
+
+/* ================= TABLET ================= */
+@media (max-width: 1024px) {
+  .services-dropdown {
+    width: 360px;
+    grid-template-columns: 140px 1fr;
+  }
+
+  .services-left h4 {
+    font-size: 14px;
+  }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 900px) {
+  .services-dropdown {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+
+    margin-top: 12px;
+    padding: 18px;
+
+    grid-template-columns: 1fr;
+  }
+
+  .services-left {
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .services-left svg {
+    flex-shrink: 0;
+  }
+
+  .services-left h4 {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .services-left p {
+    margin-top: 4px;
+    font-size: 12px;
+  }
+
+  .services-right {
+    margin-top: 10px;
+  }
+}

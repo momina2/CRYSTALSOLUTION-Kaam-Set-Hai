@@ -4,16 +4,12 @@
 // import { Link } from "react-router-dom";
 // import ServicesDropdown from "./ServicesDropdown";
 // import TeamFeedback from "../TeamFeedback/TeamFeedback";
+// import { FaFacebookF, FaInstagram } from "react-icons/fa";
+// import { FaBars } from "react-icons/fa";
 
 // const Navbar = () => {
-//   // const location = useLocation();
 //   const [showFeedback, setShowFeedback] = useState(false);
-
-//   // const handleVendorClick = () => {
-//   //   if (location.pathname === "/") {
-//   //     document.getElementById("vendor")?.scrollIntoView({ behavior: "smooth" });
-//   //   }
-//   // };
+//   const [menuOpen, setMenuOpen] = useState(false);
 
 //   return (
 //     <>
@@ -23,49 +19,72 @@
 //           <span className="logo-text">KAAM SET HAI</span>
 //         </div>
 
-//         <ul className="menu">
-//           <li>
-//             <Link to="/home">Home</Link>
-//           </li>
+//         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>
+//           <FaBars />
+//         </button>
 
-//           {/* SERVICES DROPDOWN */}
+//         <ul className={`menu ${menuOpen ? "open" : ""}`}>
+//           <li>
+//             <Link to="/home" onClick={() => setMenuOpen(false)}>
+//               Home
+//             </Link>
+//           </li>
 //           <li className="relative">
 //             <ServicesDropdown />
 //           </li>
 
-//           <li
-//             onClick={() => {
-//               const section = document.getElementById("vendors");
-//               section?.scrollIntoView({ behavior: "smooth" });
-//             }}
-//           >
-//             Vendors
+//           {/* ALWAYS VISIBLE */}
+//           <li>
+//             <Link to="/vendors" onClick={() => setMenuOpen(false)}>
+//               Vendors
+//             </Link>
 //           </li>
 
-//           {/* 🔥 FEEDBACK POPUP TRIGGER */}
 //           <li>
-//             <span className="menu-link" onClick={() => setShowFeedback(true)}>
+//             <Link to="/book-service" onClick={() => setMenuOpen(false)}>
+//               Book Your Service
+//             </Link>
+//           </li>
+
+//           {/* FEEDBACK */}
+//           <li>
+//             <Link to="/feedback" onClick={() => setMenuOpen(false)}>
 //               Feedback
-//             </span>
+//             </Link>
 //           </li>
 
 //           <li>
-//             <Link to="/about">About Us</Link>
-//           </li>
-//           <li
-//             onClick={() => {
-//               const section = document.getElementById("booking");
-//               section?.scrollIntoView({ behavior: "smooth" });
-//             }}
-//           >
-//             Book Your Service
+//             <Link to="/about" onClick={() => setMenuOpen(false)}>
+//               About Us
+//             </Link>
 //           </li>
 //         </ul>
 
-//         <button className="talk-btn">Login</button>
+//         {/* RIGHT ACTIONS */}
+//         <div className="nav-actions">
+//           <a
+//             href="https://www.facebook.com/profile.php?id=61588051263665"
+//             target="_blank"
+//             rel="noopener noreferrer"
+//             className="social-icon facebook"
+//           >
+//             <FaFacebookF />
+//           </a>
+
+//           <a
+//             href="https://www.facebook.com/profile.php?id=61588051263665"
+//             target="_blank"
+//             rel="noopener noreferrer"
+//             className="social-icon instagram"
+//           >
+//             <FaInstagram />
+//           </a>
+
+//           <button className="talk-btn">Login</button>
+//         </div>
 //       </nav>
 
-//       {/* ===== FEEDBACK MODAL ===== */}
+//       {/* FEEDBACK MODAL */}
 //       {showFeedback && (
 //         <div className="modal-overlay">
 //           <div className="modal-content">
@@ -80,74 +99,101 @@
 // export default Navbar;
 
 
+
 import { useState } from "react";
 import "./Navbar.css";
 import logo from "../../assets/logo.png";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import ServicesDropdown from "./ServicesDropdown";
 import TeamFeedback from "../TeamFeedback/TeamFeedback";
+import { FaFacebookF, FaInstagram, FaBars } from "react-icons/fa";
 
 const Navbar = () => {
   const [showFeedback, setShowFeedback] = useState(false);
-  const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <>
       <nav className="navbar">
-        <div className="logo-container">
-          <img src={logo} alt="KAAM SET HAI Logo" className="logo-img" />
+        {/* BRAND (logo + text) */}
+        <div className="navbar-brand">
+          <div className="logo-container">
+            <img src={logo} alt="KAAM SET HAI Logo" className="logo-img" />
+          </div>
           <span className="logo-text">KAAM SET HAI</span>
         </div>
 
-        <ul className="menu">
+        {/* TOGGLE (mobile only) */}
+        <button
+          className="menu-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+        >
+          <FaBars />
+        </button>
+
+        {/* MENU */}
+        <ul className={`menu ${menuOpen ? "open" : ""}`}>
           <li>
-            <Link to="/home">Home</Link>
+            <Link to="/home" onClick={() => setMenuOpen(false)}>
+              Home
+            </Link>
           </li>
 
-          {/* SERVICES DROPDOWN */}
           <li className="relative">
             <ServicesDropdown />
           </li>
 
-          {/* 👇 SHOW ONLY ON HOME PAGE */}
-          {location.pathname === "/home" && (
-            <>
-              <li
-                onClick={() => {
-                  const section = document.getElementById("vendors");
-                  section?.scrollIntoView({ behavior: "smooth" });
-                }}
-              >
-                Vendors
-              </li>
-
-              <li
-                onClick={() => {
-                  const section = document.getElementById("booking");
-                  section?.scrollIntoView({ behavior: "smooth" });
-                }}
-              >
-                Book Your Service
-              </li>
-            </>
-          )}
-
-          {/* FEEDBACK */}
           <li>
-            <span className="menu-link" onClick={() => setShowFeedback(true)}>
-              Feedback
-            </span>
+            <Link to="/vendors" onClick={() => setMenuOpen(false)}>
+              Vendors
+            </Link>
           </li>
 
           <li>
-            <Link to="/about">About Us</Link>
+            <Link to="/book-service" onClick={() => setMenuOpen(false)}>
+              Book Your Service
+            </Link>
+          </li>
+
+          <li>
+            <Link to="/feedback" onClick={() => setMenuOpen(false)}>
+              Feedback
+            </Link>
+          </li>
+
+          <li>
+            <Link to="/about" onClick={() => setMenuOpen(false)}>
+              About Us
+            </Link>
           </li>
         </ul>
 
-        <button className="talk-btn">Login</button>
+        {/* RIGHT ACTIONS (desktop only) */}
+        <div className="nav-actions">
+          <a
+            href="https://www.facebook.com/profile.php?id=61588051263665"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="social-icon facebook"
+          >
+            <FaFacebookF />
+          </a>
+
+          <a
+            href="https://www.facebook.com/profile.php?id=61588051263665"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="social-icon instagram"
+          >
+            <FaInstagram />
+          </a>
+
+          <button className="talk-btn">Login</button>
+        </div>
       </nav>
 
-      {/* ===== FEEDBACK MODAL ===== */}
+      {/* FEEDBACK MODAL */}
       {showFeedback && (
         <div className="modal-overlay">
           <div className="modal-content">

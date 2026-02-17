@@ -1,0 +1,123 @@
+/* =========================
+   POLICY PAGE BASE STYLES
+   ========================= */
+
+.policy-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 40px;
+}
+
+/* =========================
+   TABLE OF CONTENTS
+   ========================= */
+
+.policy-toc {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+}
+
+.policy-toc h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.policy-toc ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.policy-toc li {
+  margin-bottom: 8px;
+}
+
+.policy-toc a {
+  font-size: 14px;
+  color: #256628;
+  text-decoration: none;
+}
+
+.policy-toc a:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   POLICY CONTENT
+   ========================= */
+
+.policy-content h1 {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.policy-content .policy-date {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 32px;
+}
+
+/* SECTION HEADINGS */
+.policy-content h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 40px;
+  margin-bottom: 12px;
+}
+
+/* PARAGRAPHS */
+.policy-content p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #374151;
+  margin-bottom: 14px;
+}
+
+/* LISTS */
+.policy-content ul {
+  padding-left: 20px;
+  margin-bottom: 16px;
+}
+
+.policy-content li {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+
+/* LINKS INSIDE CONTENT */
+.policy-content a {
+  color: #256628;
+  text-decoration: underline;
+}
+
+/* =========================
+   DIVIDERS
+   ========================= */
+
+.policy-divider {
+  margin: 48px 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 900px) {
+  .policy-page {
+    grid-template-columns: 1fr;
+  }
+
+  .policy-toc {
+    position: relative;
+    top: 0;
+    margin-bottom: 30px;
+  }
+}
