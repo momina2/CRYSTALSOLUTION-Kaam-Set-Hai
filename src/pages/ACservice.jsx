@@ -5,6 +5,7 @@ import WorkingProcess from "../components/WorkingProcess/WorkingProcess";
 import HeroCarousel from "../components/HeroCarousel/HeroCarousel";
 import ACimg from "../assets/ac-installation.png";
 import Marquee from "../components/Marquee/Marquee";
+import Pricing from "../components/Pricing/Pricing";
 import {
   FaSolarPanel,
   FaBatteryFull,
@@ -35,6 +36,17 @@ const ACservice = () => {
     },
   ];
 
+  const acPricing = [
+    { name: "AC Installation", price: "Rs. 2,500" },
+    { name: "General Service", price: "Rs. 2,500" },
+    { name: "Normal Service", price: "Rs. 1,500" },
+    { name: "Repair (Indoor / Outdoor)", price: "After Inspection" },
+    { name: "PCB Card (Kit)", price: "Rs. 8,000" },
+    { name: "Leakage Repair", price: "Rs. 6,000" },
+    { name: "Gas Refilling", price: "Rs. 8,000" },
+    { name: "Visit Charges", price: "Rs. 1,000" },
+  ];
+
   return (
     <>
       {/* HERO */}
@@ -42,109 +54,72 @@ const ACservice = () => {
 
       <Marquee />
       {/* SERVICES */}
-      <section className="ac-section">
-        <h2>AC Installations</h2>
+      {/* PRICING + INSTALLATIONS (SIDE BY SIDE) */}
+      <section className="ac-dual-section">
+        {/* LEFT COLUMN — PRICING */}
+        <div className="ac-pricing-col">
+          <Pricing
+            title="AC Service Pricing"
+            subtitle="Affordable & transparent AC service charges"
+            items={acPricing}
+            buttonText="Book AC Service"
+            buttonLink="/book-service?type=ac"
+          />
+        </div>
 
-        {/* <div className="ac-grid">
-          <div className="ac-card">
-            <h3>On Grid</h3>
-            <p>
-              Professional installation of split, inverter & commercial AC units
-              with proper setup and testing.
-            </p>
-          </div>
+        {/* RIGHT COLUMN — INSTALLATIONS */}
+        <div className="ac-installations-col">
+          <h2>AC Installations</h2>
 
-          <div className="ac-card">
-            <h3>Off Grid</h3>
-            <p>
-              Quick diagnosis and repair for cooling issues, gas leakage,
-              compressor faults & wiring problems.
-            </p>
-          </div>
+          <div className="ac-grid">
+            <div className="ac-card">
+              <h3>
+                <FaSolarPanel className="ac-icon" />
+                On Grid
+              </h3>
+              <p>
+                Grid-connected systems ensuring seamless energy availability
+                with reduced electricity bills.
+              </p>
+            </div>
 
-          <div className="ac-card">
-            <h3>Hybrid</h3>
-            <p>
-              Routine maintenance to improve performance, reduce power
-              consumption & extend AC lifespan.
-            </p>
-          </div>
+            <div className="ac-card">
+              <h3>
+                <FaBatteryFull className="ac-icon" />
+                Off Grid
+              </h3>
+              <p>
+                Independent solutions with battery backup for uninterrupted
+                power.
+              </p>
+            </div>
 
-          <div className="ac-card">
-            <h3>Single Phase</h3>
-            <p>
-              Accurate gas refilling with pressure testing for optimal cooling
-              efficiency.
-            </p>
-          </div>
-          <div className="ac-card">
-            <h3>Three Phase</h3>
-            <p>
-              Accurate gas refilling with pressure testing for optimal cooling
-              efficiency.
-            </p>
-          </div>
-        </div> */}
-        <div className="ac-grid">
-          <div className="ac-card">
-            <h3>
-              <FaSolarPanel className="ac-icon" />
-              On Grid
-            </h3>
-            <p>
-              Grid-connected solar systems that operate directly with utility
-              power, reducing electricity bills while ensuring seamless energy
-              availability.
-            </p>
-          </div>
+            <div className="ac-card">
+              <h3>
+                <FaSyncAlt className="ac-icon" />
+                Hybrid
+              </h3>
+              <p>Smart combination of grid and battery-based systems.</p>
+            </div>
 
-          <div className="ac-card">
-            <h3>
-              <FaBatteryFull className="ac-icon" />
-              Off Grid
-            </h3>
-            <p>
-              Independent solar solutions with battery backup, ideal for areas
-              without grid access and ensuring uninterrupted power supply.
-            </p>
-          </div>
+            <div className="ac-card">
+              <h3>
+                <FaBolt className="ac-icon" />
+                Single Phase
+              </h3>
+              <p>Ideal for homes & small offices with efficient power usage.</p>
+            </div>
 
-          <div className="ac-card">
-            <h3>
-              <FaSyncAlt className="ac-icon" />
-              Hybrid
-            </h3>
-            <p>
-              A combination of grid and battery-based systems that maximize
-              solar usage while providing backup during power outages.
-            </p>
-          </div>
-
-          <div className="ac-card">
-            <h3>
-              <FaBolt className="ac-icon" />
-              Single Phase
-            </h3>
-            <p>
-              Suitable for homes and small offices, offering efficient power
-              distribution with cost-effective solar integration.
-            </p>
-          </div>
-
-          <div className="ac-card">
-            <h3>
-              <FaIndustry className="ac-icon" />
-              Three Phase
-            </h3>
-            <p>
-              Designed for commercial and industrial setups, supporting heavy
-              loads with balanced power and high performance.
-            </p>
+            <div className="ac-card">
+              <h3>
+                <FaIndustry className="ac-icon" />
+                Three Phase
+              </h3>
+              <p>Designed for commercial & industrial heavy loads.</p>
+            </div>
           </div>
         </div>
       </section>
-
-    
 
       {/* PROCESS */}
       <WorkingProcess title="Our AC Service Process" />

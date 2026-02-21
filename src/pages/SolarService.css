@@ -157,3 +157,76 @@
     justify-content: center;
   }
 }
+
+
+/* ================= DUAL COLUMN LAYOUT ================= */
+.solar-dual-section {
+  max-width: 1200px;
+  margin: 80px auto;
+  padding: clamp(40px, 6vw, 60px) 16px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: stretch;
+
+  background: linear-gradient(180deg, #fafafa 0%, #ffffff 100%);
+  border-radius: 24px;
+}
+
+/* LEFT COLUMN */
+.solar-pricing-col {
+  display: flex;
+  height: 100%;
+}
+
+.solar-pricing-col > * {
+  width: 100%;
+}
+
+/* RIGHT COLUMN */
+.solar-installations-col {
+  background: #f9f9f9;
+  border-radius: 16px;
+  padding: 32px;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.solar-installations-col h2 {
+  text-align: center;
+  margin-bottom: clamp(24px, 4vw, 32px);
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 600;
+}
+
+/* ================= GRID ================= */
+.solar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  flex-grow: 1;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .solar-dual-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .solar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .solar-card {
+    text-align: center;
+  }
+
+  .solar-card h3 {
+    justify-content: center;
+  }
+}

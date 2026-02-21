@@ -47,37 +47,107 @@
   font-size: clamp(22px, 4vw, 32px);
 }
 
-/* ================= GRID ================= */
-.ac-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: clamp(18px, 4vw, 24px);
+/* ================= SLIDE TEXT (HeroCarousel) ================= */
+.ac-services-text {
+  max-width: 420px;
+  text-align: left;
 }
 
+.ac-services-text p {
+  margin-bottom: 12px;
+  color: #666;
+  font-size: clamp(14px, 2.5vw, 15px);
+}
+
+.ac-services-text ul {
+  list-style: disc;
+  padding-left: 18px;
+  margin: 0;
+}
+
+.ac-services-text li {
+  margin-bottom: 6px;
+  color: #555;
+  font-size: clamp(13px, 2.5vw, 14px);
+}
+
+/* ================= DUAL COLUMN LAYOUT ================= */
+.ac-dual-section {
+  max-width: 1200px;
+  margin: 80px auto;
+  padding: clamp(40px, 6vw, 60px) 16px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* ✅ Equal columns */
+  gap: 40px;
+  align-items: stretch;
+
+  background: linear-gradient(180deg, #fafafa 0%, #ffffff 100%);
+  border-radius: 24px;
+}
+
+/* ================= LEFT COLUMN (PRICING) ================= */
+.ac-pricing-col {
+  display: flex;
+  height: 100%;
+}
+
+.ac-pricing-col > * {
+  width: 100%;
+}
+
+/* ================= RIGHT COLUMN (INSTALLATIONS) ================= */
+.ac-installations-col {
+  background: #f9f9f9;
+  border-radius: 16px;
+  padding: 32px;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.ac-installations-col h2 {
+  text-align: center;
+  margin-bottom: clamp(24px, 4vw, 32px);
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 600;
+}
+
+/* ================= INSTALLATION GRID ================= */
+.ac-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  flex-grow: 1;
+}
+
+/* ================= CARDS ================= */
 .ac-card {
-  background: #fff;
-  padding: clamp(20px, 4vw, 26px);
+  background: #ffffff;
+  padding: clamp(18px, 3vw, 22px);
   border-radius: 14px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
 }
 
 .ac-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
 }
 
 .ac-card h3 {
-  margin-bottom: 10px;
-  font-size: clamp(16px, 3vw, 18px);
   display: flex;
   align-items: center;
   gap: 10px;
+  font-size: clamp(16px, 3vw, 18px);
+  margin-bottom: 8px;
 }
 
 .ac-card p {
+  font-size: clamp(13px, 2.5vw, 14px);
   color: #555;
   line-height: 1.6;
-  font-size: clamp(13px, 2.5vw, 15px);
 }
 
 /* ================= ICON ================= */
@@ -106,52 +176,29 @@
   line-height: 1.6;
 }
 
-/* ================= SLIDE TEXT (HeroCarousel) ================= */
-.ac-services-text {
-  max-width: 420px;
-  text-align: left;
+/* ================= TABLET ================= */
+@media (max-width: 1024px) {
+  .ac-dual-section {
+    grid-template-columns: 1fr;
+  }
+
+  .ac-installations-col h2 {
+    text-align: center;
+  }
 }
 
-.ac-services-text p {
-  margin-bottom: 12px;
-  color: #666;
-  font-size: clamp(14px, 2.5vw, 15px);
-}
-
-.ac-services-text ul {
-  list-style: disc;
-  padding-left: 18px;
-  margin: 0;
-}
-
-.ac-services-text li {
-  margin-bottom: 6px;
-  color: #555;
-  font-size: clamp(13px, 2.5vw, 14px);
-}
-
-/* ================= MOBILE POLISH ================= */
+/* ================= MOBILE ================= */
 @media (max-width: 768px) {
   .ac-services-text {
     max-width: 100%;
     text-align: center;
-    /* paragraph center rahe */
   }
 
   .ac-services-text ul {
     text-align: left;
-    /* ✅ LIST LEFT ALIGNED */
     padding-left: 18px;
-    /* proper bullet spacing */
     margin: 0 auto;
     max-width: 260px;
-    /* visual balance */
-    list-style-position: outside;
-  }
-
-  .ac-services-text li {
-    text-align: left;
-    /* force left */
   }
 
   .ac-card {
@@ -160,5 +207,9 @@
 
   .ac-card h3 {
     justify-content: center;
+  }
+
+  .ac-grid {
+    grid-template-columns: 1fr;
   }
 }
